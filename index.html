@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111d2d">
+  <meta name="description" content="A one-page TelCaps AI image scoring prototype with two reference examples.">
+  <title>TelCaps AI — Retinal Image Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header wrap">
+    <a class="brand" href="#top" aria-label="TelCaps AI home"><span class="brand-mark"><i></i><i></i><i></i></span><span>TelCaps <b>AI</b><small>RETINAL IMAGE PROTOTYPE</small></span></a>
+    <span class="prototype-chip"><i></i> RESEARCH PROTOTYPE · NOT FOR CLINICAL DECISION-MAKING</span>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>EXPERIMENTAL RETINAL IMAGE ASSESSMENT</div>
+        <h1>A simple look at<br><em>retinal image patterns.</em></h1>
+        <p>Explore two reference images and their prototype scores, or upload an OCT image to try the local image heuristic.</p>
+        <div class="hero-actions"><button class="primary-button" id="see-examples">See examples <span>↓</span></button><button class="secondary-button" id="show-upload">Upload your OCT <span>↗</span></button></div>
+        <div class="hero-meta"><span>◈ Stays on your device</span><span>◎ No trained AI model</span></div>
+      </div>
+      <div class="hero-visual"><div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><div class="hero-image-frame"><img src="sample-images/telcap-figure-1a.png" alt="User-provided reference figure 1a showing a grayscale retinal fundus image"><span class="hero-image-label"><i></i> REFERENCE IMAGE · FIGURE 1A</span></div><div class="visual-score"><small>EXAMPLE PROTOTYPE SCORE</small><strong>93<span>%</span></strong></div></div>
+    </section>
+
+    <section class="examples-section wrap hidden" id="examples-section" aria-labelledby="examples-title">
+      <div class="section-heading"><div><div class="eyebrow"><span></span>REFERENCE EXAMPLES</div><h2 id="examples-title">Choose an image to see its score</h2><p>The first image is cropped from your supplied figure 1a. The second is the normal retina image you supplied.</p></div><span class="section-number">01 / 02</span></div>
+      <div class="examples-grid">
+        <article class="example-card telcap-card"><div class="example-card-top"><span class="example-type">TELCAP REFERENCE</span><span class="example-index">FIGURE 1A</span></div><button class="example-image-button" type="button" data-example="telcap" aria-label="Select TelCap example from figure 1a"><img src="sample-images/telcap-figure-1a.png" alt="Fundus photograph from panel 1a, cropped from the user-provided figure"><span>Click to view prototype score</span></button><div class="example-copy"><h3>TelCap example</h3><p>Reference fundus image · figure 1a</p><button class="score-button" type="button" data-example="telcap">View prototype risk score <span>→</span></button></div></article>
+        <article class="example-card normal-card"><div class="example-card-top"><span class="example-type">NORMAL RETINA</span><span class="example-index">USER REFERENCE</span></div><button class="example-image-button" type="button" data-example="normal" aria-label="Select normal retina example"><img src="sample-images/normal-retina.png" alt="Normal grayscale fundus image supplied by the user"><span>Click to view prototype score</span></button><div class="example-copy"><h3>Normal retina example</h3><p>Reference fundus image · supplied example</p><button class="score-button" type="button" data-example="normal">View prototype risk score <span>→</span></button></div></article>
+      </div>
+      <p class="example-disclaimer"><strong>About these example scores:</strong> the TelCap and normal-retina values are preassigned demonstration values. They are not measured patient risk, a calibrated probability, or a validated diagnostic result.</p>
+    </section>
+
+    <section class="upload-section wrap hidden" id="upload-section" aria-labelledby="upload-title">
+      <div class="section-heading"><div><div class="eyebrow"><span></span>UPLOAD A LOCAL IMAGE</div><h2 id="upload-title">Try your OCT image</h2><p>Upload PNG, JPG, JPEG or WEBP. The file stays in this browser and is not sent to a server.</p></div><span class="section-number">02 / 02</span></div>
+      <div class="upload-card"><div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Drop or browse for an OCT image"><input type="file" id="image-input" accept="image/png,image/jpeg,image/webp" hidden><div id="upload-empty" class="upload-empty"><span class="upload-symbol">⇧</span><strong>Drop your OCT image here</strong><p>or <button type="button" id="browse-button">browse files</button></p><small>PNG · JPG · JPEG · WEBP · Up to 20 MB</small></div><div class="upload-preview hidden" id="upload-preview"><img id="preview-image" alt="Uploaded OCT image preview"><div class="preview-overlay"></div><div class="preview-caption"><span id="file-name">Uploaded image</span><button type="button" id="remove-image" aria-label="Remove image">×</button></div><span class="local-tag">LOCAL PREVIEW</span></div></div><div class="upload-controls"><span id="upload-status">No image selected yet.</span><button type="button" class="primary-button analyze-button" id="analyze-button" disabled>Get prototype score <span>→</span></button></div><div class="upload-footnote"><span>ⓘ</span><p>Uploaded-image scores use a simple brightness and contrast heuristic. It is not a trained retinal classifier and cannot detect TelCaps. The score is for interface demonstration only.</p></div></div>
+    </section>
+
+    <section class="result-section wrap hidden" id="result-section" aria-live="polite" aria-labelledby="result-title">
+      <div class="section-heading"><div><div class="eyebrow"><span></span>DEMONSTRATION OUTPUT</div><h2 id="result-title">Prototype risk score</h2></div><button class="reset-button" id="reset-button">× Close result</button></div>
+      <div class="result-card"><div class="result-image"><img id="result-image" alt="Selected image"><span class="result-image-tag" id="result-image-tag">REFERENCE IMAGE</span></div><div class="result-main"><span class="result-kicker" id="result-source">ILLUSTRATIVE EXAMPLE</span><div class="score-line"><div class="score-ring" id="score-ring"><div><strong id="score-value">—</strong><span>PROTOTYPE SCORE</span></div></div><div><h3 id="score-label">Example score</h3><p id="score-copy">An illustrative score for this prototype.</p></div></div><div class="score-meter"><span id="meter-fill"></span></div><div class="score-range"><span>0 · lower prototype value</span><span>100 · higher prototype value</span></div><div class="result-method"><span>PLEASE NOTE</span><p id="method-copy">These example values are preset for demonstration. They are not calibrated clinical risk estimates, probabilities, or diagnoses.</p></div></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="brand footer-brand" href="#top"><span class="brand-mark"><i></i><i></i><i></i></span><span>TelCaps <b>AI</b><small>EXPERIMENTAL PROTOTYPE</small></span></a><span>Illustrative software demo only · Not for clinical decision-making</span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
